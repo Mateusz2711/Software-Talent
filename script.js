@@ -1,8 +1,26 @@
 document.addEventListener('DOMContentLoaded', function() {
+    const selectionMessage = document.getElementById('appointment-selection');
+    const timeButtons = document.querySelectorAll('.time-options button');
+    let selectedDate = null;
 
-    
-// Maakt een kalendar aan en stelt de opties in, zoals de weergave, knoppen en klikfunctionaliteit.
-    let calendar = new FullCalendar.Calendar(
+    timeButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            if (!selectedDate) {
+                selectionMessage.textContent = 'Kies eerst een datum in de agenda.';
+                return;
+            }
+
+            timeButtons.forEach(function(timeButton) {
+                timeButton.setAttribute('aria-pressed', String(timeButton === button));
+                timeButton.style.backgroundColor = timeButton === button ? '#007BFF' : '';
+            });
+            selectionMessage.textContent =
+                'Gekozen afspraak: ' + selectedDate + ' om ' + button.dataset.time + '.';
+        });
+    });
+
+    // Maakt een kalender aan en stelt de opties in, zoals de weergave, knoppen en klikfunctionaliteit.
+    const calendar = new FullCalendar.Calendar(
         document.getElementById('calendar'),
         {
             initialView: 'dayGridMonth',
@@ -21,11 +39,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 start: '2026-11-01',
                 end: '2036-07-01'
             },
-            // Functie die wordt uitgevoerd wanneer een datum wordt aangeklikt in de kalender. Het toont de gekozen datum in het appointment-panel.
             dateClick: function(info) {
-            document.querySelector('.appointment-panel p').textContent =
-            'Gekozen datum: ' + info.dateStr;
-            },
+                const [year, month, day] = info.dateStr.slice(0, 10).split('-').map(Number);
+                selectedDate = new Intl.DateTimeFormat('nl-NL').format(
+                    new Date(year, month - 1, day)
+                );
+                timeButtons.forEach(function(button) {
+                    button.setAttribute('aria-pressed', 'false');
+                });
+                selectionMessage.textContent =
+                    'Gekozen datum: ' + selectedDate + '. Kies nu een tijd.';
+            }
         }
     );
 

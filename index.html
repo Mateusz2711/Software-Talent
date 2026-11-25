@@ -148,14 +148,17 @@
           <div id="calendar" aria-label="Kies een datum voor een afspraak"></div>
           <aside class="appointment-panel">
             <h3>Kies een datum en tijd</h3>
-            <p>Na het kiezen van een datum in de agenda ziet u de beschikbare tijden.</p>
+            <p id="appointment-selection" aria-live="polite">Na het kiezen van een datum in de agenda ziet u de beschikbare tijden.</p>
             <div class="time-options">
-              <button>09:00</button>
-              <button>10:00</button>
-              <button>11:00</button>
-              <button>13:00</button>
-              <button>14:00</button>
-              <button>15:00</button>
+              <button type="button" data-time="09:00">09:00</button>
+              <button type="button" data-time="10:00">10:00</button>
+              <button type="button" data-time="11:00">11:00</button>
+              <button type="button" data-time="13:00">13:00</button>
+              <button type="button" data-time="14:00">14:00</button>
+              <button type="button" data-time="15:00">15:00</button>
+            </div>
+            <div>  
+              <button class="afsprak-plannen">Plan afspraak</button>
             </div>
           </aside>
         </div>

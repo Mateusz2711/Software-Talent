@@ -214,6 +214,21 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 2rem; }
   color: var(--white);
 }
 
+.afsprak-plannen {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 80px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.afsprak-plannen:hover,
+.afsprak-plannen:focus-visible {
+  background: var(--orange-dark);
+}
 
 
 /* ===== Footer ===== */
